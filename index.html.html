@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ગુજરાતનો ભવ્ય વારસો અને ઇતિહાસ | Gujarat Heritage</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Gujarati & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        gujarati: ['"Noto Sans Gujarati"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        heritage: {
+                            ivory: '#FDF8F0',
+                            cream: '#F5ECE0',
+                            saffron: '#C85A17',
+                            terracotta: '#9E3A14',
+                            gold: '#D49A2A',
+                            charcoal: '#2C241E',
+                            muted: '#6B5B4E'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Sans Gujarati', sans-serif;
+            background-color: #FDF8F0;
+            color: #2C241E;
+            overflow-x: hidden;
+        }
+        /* Subtle traditional pattern overlay for Hero */
+        .hero-pattern {
+            background-color: #3A1A10;
+            background-image: radial-gradient(#D49A2A 0.75px, transparent 0.75px), radial-gradient(#C85A17 0.75px, #3A1A10 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5ECE0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C85A17;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9E3A14;
+        }
+        /* Smooth Modal Animation */
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(16px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .modal-animate {
+            animation: modalFadeIn 0.25s ease-out forwards;
+        }
+        /* Shimmer Skeleton for AI Photo Generation */
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .photo-shimmer {
+            background: linear-gradient(90deg, #EEDFCC 25%, #F8F1E7 50%, #EEDFCC 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.6s infinite linear;
+        }
+        /* Hide scrollbar on horizontal category pills for mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-heritage-ivory/95 backdrop-blur-md border-b border-heritage-gold/30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="resetFilters()">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-heritage-saffron to-heritage-terracotta flex items-center justify-center text-white shadow-md">
+                    <i data-lucide="landmark" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold text-heritage-terracotta leading-tight">ગુજરાતનો વારસો</h1>
+                    <p class="text-[11px] text-heritage-muted font-medium tracking-wider uppercase">Gujarat Heritage & History</p>
+                </div>
+            </div>
+            <div class="hidden sm:flex items-center gap-4 text-sm font-medium text-heritage-muted">
+                <span class="flex items-center gap-1.5 bg-heritage-cream px-3 py-1.5 rounded-full border border-heritage-gold/30">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-heritage-gold"></i>
+                    <span>કુલ <strong id="totalCount" class="text-heritage-terracotta">10</strong> ઐતિહાસિક સ્થળો</span>
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section with Search Bar -->
+    <section class="relative hero-pattern text-white overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-[#2E140B]/80 to-[#2E140B]/95"></div>
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-20 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-heritage-gold/20 border border-heritage-gold/40 text-heritage-gold text-xs sm:text-sm font-semibold mb-5">
+                <i data-lucide="compass" class="w-4 h-4"></i>
+                <span>ગરવી ગુજરાતની ગૌરવગાથા</span>
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-snug mb-4 text-heritage-ivory">
+                ગુજરાતનો ભવ્ય વારસો અને ઇતિહાસ
+            </h2>
+            <p class="text-base sm:text-lg text-amber-100/85 max-w-2xl mx-auto mb-8 leading-relaxed">
+                પ્રાચીન સિંધુ ખીણની સંસ્કૃતિથી લઈને સોલંકીકાળની અદ્ભુત વાવ, ભવ્ય મંદિરો અને રાજવી મહેલો — જાણો દરેક સ્થળનો ઇતિહાસ, કોણે બંધાવ્યું અને તેની વિશેષતાઓ.
+            </p>
+
+            <!-- Search Bar -->
+            <div class="max-w-2xl mx-auto relative">
+                <div class="relative flex flex-col sm:flex-row items-stretch sm:items-center bg-heritage-ivory rounded-2xl shadow-2xl border-2 border-transparent focus-within:border-heritage-gold transition-all p-2 sm:p-1.5 gap-2 sm:gap-0">
+                    <div class="flex items-center flex-grow">
+                        <i data-lucide="search" class="w-5 h-5 text-heritage-saffron ml-2 sm:ml-4 pointer-events-none shrink-0"></i>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="ગુજરાતનું કોઈપણ ઐતિહાસિક સ્થળ, રાજા કે વાવ શોધો..."
+                            class="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-transparent text-heritage-charcoal placeholder:text-heritage-muted/80 focus:outline-none text-sm sm:text-base"
+                            aria-label="Search heritage sites"
+                        />
+                        <button
+                            id="clearSearchBtn"
+                            class="hidden p-2 rounded-full text-heritage-muted hover:text-heritage-terracotta hover:bg-heritage-cream transition-colors mr-1 shrink-0"
+                            title="સાફ કરો"
+                        >
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <button
+                        id="aiSearchBtn"
+                        onclick="handleAiSearch()"
+                        class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-gradient-to-r from-heritage-saffron to-heritage-terracotta hover:from-heritage-terracotta hover:to-heritage-saffron text-white font-bold px-5 sm:px-6 py-3 rounded-xl shadow-md transition-all shrink-0 text-sm"
+                    >
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>શોધો</span>
+                    </button>
+                </div>
+                <p class="text-xs text-amber-200/80 mt-3">
+                    <span class="font-semibold text-heritage-gold">AI લાઇવ સર્ચ:</span> યાદીમાં ન હોય તેવા સ્થળો (દા.ત. 
+                    <button onclick="quickAiSearch('પાટણનું સહસ્ત્રલિંગ તળાવ')" class="underline hover:text-white mx-1">સહસ્ત્રલિંગ તળાવ</button> • 
+                    <button onclick="quickAiSearch('દ્વારકાધીશ મંદિર')" class="underline hover:text-white mx-1">દ્વારકાધીશ મંદિર</button> • 
+                    <button onclick="quickAiSearch('સિદ્ધરાજ જયસિંહ')" class="underline hover:text-white mx-1">સિદ્ધરાજ જયસિંહ</button>) પણ શોધી શકો છો.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Filter Section -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full -mt-6 z-20">
+        <div class="bg-white rounded-2xl shadow-lg border border-heritage-gold/25 p-3 sm:p-4">
+            <div id="categoryFilters" class="flex items-center gap-2 sm:gap-3 overflow-x-auto no-scrollbar pb-1 sm:pb-0 sm:flex-wrap sm:justify-center">
+                <!-- Category buttons will be injected dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Grid -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow w-full">
+        <!-- Results Header -->
+        <div class="flex items-center justify-between mb-6 pb-3 border-b border-heritage-gold/20">
+            <h3 id="resultsHeading" class="text-lg sm:text-xl font-bold text-heritage-charcoal flex items-center gap-2">
+                <i data-lucide="book-open" class="w-5 h-5 text-heritage-saffron"></i>
+                <span>તમામ ઐતિહાસિક વારસો</span>
+            </h3>
+            <span id="resultsCount" class="text-sm font-medium text-heritage-muted bg-heritage-cream px-3 py-1 rounded-full">
+                10 સ્થળો મળ્યા
+            </span>
+        </div>
+
+        <!-- Cards Grid -->
+        <div id="heritageGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+            <!-- Heritage Cards injected dynamically -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-14 px-4 bg-white rounded-3xl border border-dashed border-heritage-gold/50 shadow-sm mt-6">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-heritage-cream flex items-center justify-center text-heritage-saffron">
+                <i data-lucide="sparkles" class="w-8 h-8"></i>
+            </div>
+            <h4 class="text-xl font-bold text-heritage-charcoal mb-2">આ સ્થળ અમારી સ્થાનિક યાદીમાં નથી</h4>
+            <p class="text-heritage-muted text-sm max-w-md mx-auto mb-6">
+                ચિંતા ન કરો! તમે નીચેના બટન પર ક્લિક કરીને <strong id="emptySearchTerm" class="text-heritage-terracotta"></strong> વિશે Gemini AI દ્વારા લાઇવ ઐતિહાસિક માહિતી મેળવી શકો છો.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button onclick="handleAiSearch()" class="inline-flex items-center gap-2 bg-gradient-to-r from-heritage-saffron to-heritage-terracotta text-white font-bold px-6 py-2.5 rounded-xl transition-all shadow-md hover:shadow-lg">
+                    <i data-lucide="search" class="w-4 h-4"></i>
+                    <span>AI દ્વારા માહિતી શોધો</span>
+                </button>
+                <button onclick="resetFilters()" class="inline-flex items-center gap-2 bg-heritage-cream hover:bg-amber-100 text-heritage-charcoal font-semibold px-6 py-2.5 rounded-xl transition-colors border border-heritage-gold/30">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    <span>બધા સ્થળો જુઓ</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- AI Loading Modal -->
+    <div id="loadingModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-heritage-ivory border-2 border-heritage-gold rounded-3xl p-8 max-w-sm w-full text-center shadow-2xl modal-animate">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full border-4 border-heritage-cream border-t-heritage-saffron animate-spin"></div>
+            <h3 class="text-lg font-bold text-heritage-terracotta mb-1">માહિતી શોધાઈ રહી છે...</h3>
+            <p id="loadingSubtitle" class="text-sm text-heritage-muted">Gemini AI દ્વારા ઇતિહાસ મેળવી રહ્યા છીએ</p>
+        </div>
+    </div>
+
+    <!-- Detail View Modal (વધુ જાણો) -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="bg-heritage-ivory rounded-t-3xl sm:rounded-3xl shadow-2xl border-t-2 sm:border-2 border-heritage-gold/40 max-w-3xl w-full max-h-[92vh] sm:max-h-[90vh] flex flex-col overflow-hidden modal-animate sm:my-auto">
+            <!-- Modal Image Header -->
+            <div class="relative h-56 sm:h-72 w-full bg-heritage-charcoal shrink-0 overflow-hidden">
+                <img
+                    id="modalImg"
+                    src=""
+                    alt=""
+                    class="w-full h-full object-cover"
+                    onerror="this.onerror=null; this.src=getFallbackSvg(document.getElementById('modalTitle').textContent);"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#2C241E] via-black/30 to-transparent"></div>
+                
+                <!-- Close Button -->
+                <button
+                    id="closeModalBtn"
+                    type="button"
+                    class="absolute top-3 right-3 sm:top-4 sm:right-4 w-10 h-10 rounded-full bg-black/60 hover:bg-heritage-saffron text-white flex items-center justify-center transition-colors shadow-lg cursor-pointer z-20"
+                    aria-label="બંધ કરો"
+                >
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+
+                <!-- Badges -->
+                <div class="absolute top-3 left-3 sm:top-4 sm:left-4 flex flex-wrap gap-2 z-20">
+                    <span id="modalCategoryBadge" class="inline-flex items-center px-3 py-1 rounded-full bg-heritage-saffron text-white text-xs font-bold shadow-md"></span>
+                    <span id="modalUnescoBadge" class="hidden inline-flex items-center gap-1 px-3 py-1 rounded-full bg-heritage-gold text-heritage-charcoal text-xs font-bold shadow-md">
+                        <i data-lucide="award" class="w-3.5 h-3.5"></i> UNESCO હેરિટેજ
+                    </span>
+                    <button
+                        id="regeneratePhotoBtn"
+                        type="button"
+                        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/60 hover:bg-heritage-saffron text-amber-100 hover:text-white text-xs font-semibold border border-heritage-gold/40 backdrop-blur-sm transition-all shadow-md cursor-pointer"
+                        title="નવો અસલી ફોટો ફરી લોડ કરો"
+                    >
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                        <span>ફોટો રિફ્રેશ કરો</span>
+                    </button>
+                </div>
+
+                <!-- Modal Image Loading Shimmer Overlay -->
+                <div id="modalPhotoLoader" class="hidden absolute inset-0 photo-shimmer flex flex-col items-center justify-center z-10">
+                    <div class="w-10 h-10 rounded-full border-4 border-heritage-cream border-t-heritage-saffron animate-spin mb-2"></div>
+                    <span class="text-xs font-bold text-heritage-terracotta bg-white/80 px-3 py-1 rounded-full">અસલી ફોટો લોડ થઈ રહ્યો છે...</span>
+                </div>
+
+                <!-- Title Overlay -->
+                <div class="absolute bottom-0 left-0 right-0 p-4 sm:p-6 text-white z-20">
+                    <h2 id="modalTitle" class="text-2xl sm:text-3xl font-extrabold leading-tight drop-shadow"></h2>
+                    <p id="modalSubtitle" class="text-amber-200 text-sm sm:text-base font-medium mt-0.5"></p>
+                </div>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-5 sm:p-7 overflow-y-auto space-y-6">
+                <!-- Key Info Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                    <div class="bg-heritage-cream/80 p-3.5 rounded-2xl border border-heritage-gold/25 flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-heritage-saffron/15 text-heritage-saffron flex items-center justify-center shrink-0">
+                            <i data-lucide="calendar" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <p class="text-[11px] font-bold text-heritage-muted uppercase tracking-wider">બાંધકામ વર્ષ / સમયગાળો</p>
+                            <p id="modalYear" class="text-sm font-bold text-heritage-charcoal mt-0.5"></p>
+                        </div>
+                    </div>
+                    <div class="bg-heritage-cream/80 p-3.5 rounded-2xl border border-heritage-gold/25 flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-heritage-saffron/15 text-heritage-saffron flex items-center justify-center shrink-0">
+                            <i data-lucide="crown" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <p class="text-[11px] font-bold text-heritage-muted uppercase tracking-wider">બંધાવનાર / રાજવંશ</p>
+                            <p id="modalBuilder" class="text-sm font-bold text-heritage-charcoal mt-0.5"></p>
+                        </div>
+                    </div>
+                    <div class="bg-heritage-cream/80 p-3.5 rounded-2xl border border-heritage-gold/25 flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-heritage-saffron/15 text-heritage-saffron flex items-center justify-center shrink-0">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <p class="text-[11px] font-bold text-heritage-muted uppercase tracking-wider">સ્થળ</p>
+                            <p id="modalLocation" class="text-sm font-bold text-heritage-charcoal mt-0.5"></p>
+                        </div>
+                    </div>
+                    <div class="bg-heritage-cream/80 p-3.5 rounded-2xl border border-heritage-gold/25 flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-heritage-saffron/15 text-heritage-saffron flex items-center justify-center shrink-0">
+                            <i data-lucide="compass" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <p class="text-[11px] font-bold text-heritage-muted uppercase tracking-wider">સ્થાપત્ય શૈલી</p>
+                            <p id="modalStyle" class="text-sm font-bold text-heritage-charcoal mt-0.5"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed History -->
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-heritage-terracotta mb-2 flex items-center gap-2">
+                        <i data-lucide="scroll-text" class="w-5 h-5 text-heritage-gold"></i>
+                        વિગતવાર ઇતિહાસ
+                    </h3>
+                    <p id="modalHistory" class="text-sm sm:text-base text-heritage-charcoal/90 leading-relaxed whitespace-pre-line"></p>
+                </div>
+
+                <!-- Highlights -->
+                <div id="modalHighlightsWrapper" class="bg-amber-50/70 p-4 sm:p-5 rounded-2xl border border-heritage-gold/30">
+                    <h3 class="text-base font-bold text-heritage-terracotta mb-2.5 flex items-center gap-2">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-heritage-gold"></i>
+                        ખાસ વિશેષતાઓ
+                    </h3>
+                    <ul id="modalHighlights" class="list-disc list-inside space-y-1.5 text-sm text-heritage-charcoal/90"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Royal SVG Fallback Generator when an image fails to load
+        function getFallbackSvg(title = 'ગુજરાતનો વારસો') {
+            const safeTitle = String(title || 'ગુજરાતનો વારસો')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+                    <defs>
+                        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#3A1A10"/>
+                            <stop offset="100%" stop-color="#9E3A14"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="800" height="500" fill="url(#bg)"/>
+                    <rect x="24" y="24" width="752" height="452" rx="20" fill="none" stroke="#D49A2A" stroke-width="2" stroke-opacity="0.5"/>
+                    <text x="400" y="235" text-anchor="middle" fill="#D49A2A" font-family="sans-serif" font-size="22" font-weight="bold">ગુજરાતનો ભવ્ય વારસો</text>
+                    <text x="400" y="285" text-anchor="middle" fill="#FDF8F0" font-family="sans-serif" font-size="30" font-weight="bold">${safeTitle}</text>
+                </svg>
+            `;
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        // In-memory cache for real photographs fetched from Wikipedia API
+        const wikiImageCache = new Map();
+        const wikiImageInFlight = new Set();
+
+        // Map known site IDs to exact English Wikipedia article titles for accurate photos
+        const wikiTitleMap = {
+            'rani-ki-vav': 'Rani_ki_vav',
+            'modhera-sun-temple': 'Sun_Temple,_Modhera',
+            'lothal': 'Lothal',
+            'dholavira': 'Dholavira',
+            'champaner-pavagadh': 'Champaner-Pavagadh_Archaeological_Park',
+            'somnath-temple': 'Somnath_temple',
+            'uparkot-fort': 'Uparkot_Fort',
+            'laxmi-vilas-palace': 'Laxmi_Vilas_Palace,_Vadodara',
+            'adalaj-stepwell': 'Adalaj_Stepwell',
+            'dwarka-temple': 'Dwarkadhish_Temple'
+        };
+
+        // Fetch real photograph from Wikipedia REST Summary API (with fallback to Wikimedia Commons search)
+        async function fetchRealHeritagePhoto(site, forceRefresh = false) {
+            if (!site || !site.id) return null;
+            if (!forceRefresh && wikiImageCache.has(site.id)) {
+                return wikiImageCache.get(site.id);
+            }
+            if (!forceRefresh && wikiImageInFlight.has(site.id)) {
+                return null;
+            }
+
+            wikiImageInFlight.add(site.id);
+            const title = wikiTitleMap[site.id] || encodeURIComponent(site.englishName || site.name);
+            const summaryUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${title}`;
+
+            try {
+                let imageUrl = null;
+                const response = await fetch(summaryUrl);
+                if (response.ok) {
+                    const data = await response.json();
+                    imageUrl = data.originalimage?.source || data.thumbnail?.source || null;
+                }
+
+                // Fallback: try Wikipedia search API if exact title had no image
+                if (!imageUrl) {
+                    const query = encodeURIComponent(`${site.englishName || site.name} Gujarat`);
+                    const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${query}&gsrlimit=1&prop=pageimages&piprop=original|thumbnail&pithumbsize=1024&format=json&origin=*`;
+                    const searchRes = await fetch(searchUrl);
+                    if (searchRes.ok) {
+                        const searchData = await searchRes.json();
+                        const pages = searchData.query?.pages ? Object.values(searchData.query.pages) : [];
+                        if (pages.length > 0) {
+                            imageUrl = pages[0].original?.source || pages[0].thumbnail?.source || null;
+                        }
+                    }
+                }
+
+                if (imageUrl) {
+                    wikiImageCache.set(site.id, imageUrl);
+                    site.image = imageUrl;
+                    updateCardImageDom(site.id, imageUrl);
+                    return imageUrl;
+                } else {
+                    // Use existing direct Wikimedia URL if provided, otherwise SVG fallback
+                    const fallback = site.image && !site.image.startsWith('data:image/svg') ? site.image : getFallbackSvg(site.name);
+                    updateCardImageDom(site.id, fallback, true);
+                    return fallback;
+                }
+            } catch (error) {
+                console.warn(`Wikipedia photo fetch fallback for ${site.id}:`, error);
+                const fallback = site.image && !site.image.startsWith('data:image/svg') ? site.image : getFallbackSvg(site.name);
+                updateCardImageDom(site.id, fallback, true);
+                return fallback;
+            } finally {
+                wikiImageInFlight.delete(site.id);
+            }
+        }
+
+        // Smoothly update image element and hide shimmer once loaded
+        function updateCardImageDom(siteId, srcUrl, isFallback = false) {
+            const imgEl = document.querySelector(`img[data-img-id="${siteId}"]`);
+            const loaderEl = document.querySelector(`[data-loader-id="${siteId}"]`);
+            if (imgEl) {
+                imgEl.src = srcUrl;
+                imgEl.classList.remove('opacity-0');
+                imgEl.classList.add('opacity-100');
+            }
+            if (loaderEl) {
+                loaderEl.classList.add('hidden');
+            }
+            if (currentModalSiteId === siteId) {
+                const modalImg = document.getElementById('modalImg');
+                const modalLoader = document.getElementById('modalPhotoLoader');
+                if (modalImg) modalImg.src = srcUrl;
+                if (modalLoader) modalLoader.classList.add('hidden');
+            }
+        }
+
+        // Trigger background real photo fetch for visible cards
+        async function triggerBatchPhotoFetch(sitesList) {
+            const queue = sitesList.filter(s => !wikiImageCache.has(s.id) && !wikiImageInFlight.has(s.id));
+            await Promise.allSettled(queue.map(site => fetchRealHeritagePhoto(site)));
+        }
+
+        // Categories Configuration
+        const categories = [
+            { id: 'all', label: 'બધા (All)', icon: 'layout-grid' },
+            { id: 'unesco', label: 'UNESCO હેરિટેજ', icon: 'award' },
+            { id: 'stepwells', label: 'વાવ અને સ્થાપત્ય', icon: 'layers' },
+            { id: 'ancient', label: 'પ્રાચીન સંસ્કૃતિ', icon: 'hourglass' },
+            { id: 'temples', label: 'મંદિરો અને ધાર્મિક સ્થળો', icon: 'sparkles' },
+            { id: 'forts', label: 'કિલ્લાઓ અને મહેલો', icon: 'castle' }
+        ];
+
+        // Rich Gujarat Heritage Dataset
+        const heritageSites = [
+            {
+                id: 'rani-ki-vav',
+                name: 'રાણીની વાવ',
+                englishName: 'Rani ki Vav',
+                location: 'પાટણ (Patan)',
+                year: 'ઈ.સ. 1063 (11મી સદી)',
+                builder: 'રાણી ઉદયમતી (સોલંકી વંશ)',
+                style: 'મારુ-ગુર્જર સ્થાપત્ય શૈલી',
+                categories: ['unesco', 'stepwells'],
+                isUnesco: true,
+                image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Rani_ki_vav_02.jpg/1024px-Rani_ki_vav_02.jpg',
+                teaser: 'સોલંકી વંશના રાજા ભીમદેવ પ્રથમની યાદમાં તેમની રાણી ઉદયમતીએ બંધાવેલી 7 માળની અદ્ભુત વાવ.',
+                history: 'પાટણમાં સરસ્વતી નદીના કિનારે આવેલી રાણીની વાવને ભારતની સૌથી ભવ્ય અને કલાત્મક વાવ માનવામાં આવે છે. ઈ.સ. 1063 માં સોલંકી વંશના રાજા ભીમદેવ પ્રથમના અવસાન બાદ તેમની યાદમાં રાણી ઉદયમતીએ આ વાવનું નિર્માણ કરાવ્યું હતું.\n\nઆ વાવને "ઊલટા મંદિર" (Inverted Temple) તરીકે પણ ઓળખવામાં આવે છે, કારણ કે તે જમીનની અંદર ઊંડે સુધી બનેલી છે. સદીઓ સુધી સરસ્વતી નદીના કાંપ નીચે દટાયેલી રહેલી આ વાવને 1980ના દાયકામાં ભારતીય પુરાતત્વ સર્વેક્ષણ (ASI) દ્વારા ખોદકામ કરીને બહાર કાઢવામાં આવી હતી.',
+                highlights: [
+                    '2014 માં UNESCO વર્લ્ડ હેરિટેજ સાઇટ તરીકે જાહેર.',
+                    'ભારતની ₹100 ની નવી ચલણી નોટ પર રાણીની વાવનું ચિત્ર અંકિત છે.',
+                    'વાવની દીવાલો પર ભગવાન વિષ્ણુના દશાવતાર સહિત 500 થી વધુ મુખ્ય શિલ્પો અને 1,000 જેટલી નાની મૂર્તિઓ છે.'
+                ],
+                keywords: 'rani ki vav patan udayamati solanki stepwell vav unesco 100 rupee note'
+            },
+            {
+                id: 'modhera-sun-temple',
+                name: 'મોઢેરાનું સૂર્ય મંદિર',
+                englishName: 'Modhera Sun Temple',
+                location: 'મોઢેરા, મહેસાણા (Mehsana)',
+                year: 'ઈ.સ. 1026–27',
+                builder: 'રાજા ભીમદેવ પ્રથમ (સોલંકી વંશ)',
+                style: 'ચાલુક્ય / મારુ-ગુર્જર શૈલી',
+                categories: ['temples', 'stepwells'],
+                isUnesco: false,
+                image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Modhera_Sun_Temple_01.jpg/1024px-Modhera_Sun_Temple_01.jpg',
+                teaser: 'પુષ્પાવતી નદીના કિનારે આવેલું વિશ્વપ્રસિદ્ધ સૂર્ય મંદિર, જ્યાં સૂર્યના પ્રથમ કિરણો ગર્ભગૃહને પ્રકાશિત કરે છે.',
+                history: 'મહેસાણા જિલ્લાના મોઢેરા ગામે આવેલું આ મંદિર ભગવાન સૂર્યનારાયણને સમર્પિત છે. સોલંકી વંશના પ્રતાપી રાજા ભીમદેવ પ્રથમે ઈ.સ. 1026-27 માં તેનું નિર્માણ કરાવ્યું હતું.\n\nમંદિરના મુખ્ય ત્રણ ભાગ છે: સૂર્યકુંડ (રામકુંડ), સભામંડપ અને ગૂઢમંડપ (ગર્ભગૃહ). મંદિરની રચના એવી અદ્ભુત ખગોળીય ગણતરીથી કરવામાં આવી છે કે દર વર્ષે સૂર્યના ઉત્તરાયણ અને વિષુવકાળ (Equinox) સમયે સૂર્યનું પ્રથમ કિરણ સીધું ગર્ભગૃહમાં રહેલી સૂર્યપ્રતિમાના મુગટ પર પડે છે.',
+                highlights: [
+                    'સભામંડપમાં 52 કોતરણીવાળા સ્તંભો છે, જે વર્ષના 52 અઠવાડિયાનું પ્રતિનિધિત્વ કરે છે.',
+                    'મંદિરની આગળ આવેલા સૂર્યકુંડમાં 108 નાના-નાના મંદિરો આવેલા છે.',
+                    'અહીં દર વર્ષે જાન્યુઆરી માસમાં "ઉત્તરાર્ધ મહોત્સવ" (શાસ્ત્રીય નૃત્ય ઉત્સવ) યોજાય છે.'
+                ],
+                keywords: 'modhera sun temple surya mandir mehsana bhimdev solanki pushpavati'
+            },
+            {
+                id: 'lothal',
+                name: 'લોથલ',
+                englishName: 'Lothal',
+                location: 'સરગવાલા, અમદાવાદ (Ahmedabad)',
+                year: 'ઈ.સ. પૂર્વે 2400 (આશરે 4400 વર્ષ પહેલા)',
+                builder: 'સિંધુ ખીણની સંસ્કૃતિ (હડપ્પીય)',
+                style: 'પ્રાચીન નગર આયોજન અને બંદર',
+                categories: ['ancient'],
+                isUnesco: false,
+                image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Lothal_dockyard.jpg/1024px-Lothal_dockyard.jpg',
+                teaser: 'વિશ્વનું સૌથી પ્રાચીન માનવસર્જિત બંદર (ગોદી/Dockyard) અને સિંધુ ખીણ સંસ્કૃતિનું મહત્વનું વેપારી કેન્દ્ર.',
+                history: 'ગુજરાતીમાં "લોથલ" નો અર્થ "મૃતકોનો ટેકરો" થાય છે. અમદાવાદ જિલ્લાના ધોળકા તાલુકામાં ભોગાવો નદીના કિનારે આવેલું લોથલ ઈ.સ. 1954 માં પુરાતત્વવિદ્ એસ. આર. રાવ દ્વારા શોધી કાઢવામાં આવ્યું હતું.\n\nલોથલ સિંધુ ખીણની સંસ્કૃતિનું સૌથી મહત્વપૂર્ણ બંદર હતું. અહીંથી પશ્ચિમ એશિયા, ઇજિપ્ત અને મેસોપોટેમિયા સાથે દરિયાઈ વેપાર થતો હતો. અહીં પાકી ઈંટોના મકાનો, સુવ્યવસ્થિત ગટર વ્યવસ્થા અને મણકા બનાવવાની ફેક્ટરીઓના અવશેષો મળી આવ્યા છે.',
+                highlights: [
+                    'અહીં વિશ્વનું સૌથી પ્રાચીન માનવસર્જિત ડોકયાર્ડ (ગોદી) આવેલું છે.',
+                    'મણકા બનાવવાનો ઉદ્યોગ, હાથીદાંતના સાધનો અને માપવાના વજનિયા મળી આવ્યા છે.',
+                    'હાલમાં અહીં રાષ્ટ્રીય સામુદ્રિક વારસા સંકુલ (National Maritime Heritage Complex) નિર્માણાધીન છે.'
+                ],
+                keywords: 'lothal indus valley civilization harappa dockyard bandar ahmedabad ancient'
+            },
+            {
+                id: 'dholavira',
+                name: 'ધોળાવીરા',
+                englishName: 'Dholavira',
+                location: 'ખદીર બેટ, કચ્છ (Kutch)',
+                year: 'ઈ.સ. પૂર્વે 3000–1500',
+                builder: 'હડપ્પીય સંસ્કૃતિ',
+                style: 'પ્રાચીન જળસંચય અને નગર રચના',
+                categories: ['unesco', 'ancient'],
+                isUnesco: true,
+                image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Dholavira_reservoir.jpg/1024px-Dholavira_reservoir.jpg',
+                teaser: 'કચ્છના રણમાં આવેલું 5000 વર્ષ જૂનું હડપ્પીય મહાનગર, જે પોતાની અદ્ભુત જળસંચય વ્યવસ્થા માટે જાણીતું છે.',
+                history: 'કચ્છ જિલ્લાના ભચાઉ તાલુકાના ખદીર બેટમાં આવેલું ધોળાવીરા સિંધુ ખીણની સંસ્કૃતિના પાંચ સૌથી મોટા મહાનગરોમાંનું એક છે. સ્થાનિક લોકો તેને "કોટડા ટિંબા" તરીકે પણ ઓળખે છે.\n\nકચ્છના સૂકા વિસ્તારમાં હોવા છતાં અહીંના લોકોએ વરસાદના પાણીનો સંગ્રહ કરવા માટે પથ્થરો કાપીને વિશાળ જળાશયો અને નહેરોનું અદ્ભુત નેટવર્ક બનાવ્યું હતું. અન્ય હડપ્પીય નગરો કરતા અલગ, ધોળાવીરા ત્રણ ભાગમાં (ગઢ, મધ્યનગર અને નીચલું નગર) વહેંચાયેલું હતું.',
+                highlights: [
+                    'ઈ.સ. 2021 માં UNESCO વર્લ્ડ હેરિટેજ સાઇટ તરીકે સ્થાન મળ્યું.',
+                    'વિશ્વનું સૌથી પ્રાચીન માનવામાં આવતું 10 અક્ષરોનું સાઇનબોર્ડ (Signboard) અહીંથી મળ્યું છે.',
+                    'પાણી સંગ્રહવાની 16 થી વધુ વિશાળ ટાંકીઓ અને પ્રાચીન સ્ટેડિયમના અવશેષો.'
+                ],
+                keywords: 'dholavira kutch harappan indus valley unesco ancient kotda timba'
+            },
+            {
+                id: 'champaner-pavagadh',
+                name: 'ચાંપાનેર-પાવાગઢ',
+                englishName: 'Champaner-Pavagadh',
+                location: 'પંચમહાલ (Panchmahal)',
+                year: '8મી થી 16મી સદી',
+                builder: 'વનરાજ ચાવડા & સુલતાન મહમૂદ બેગડા',
+                style: 'ઇન્ડો-ઇસ્લામિક અને રાજપૂત શૈલી',
+                categories: ['unesco', 'forts', 'temples'],
+                isUnesco: true,
+                image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Jami_Masjid_Champaner_01.jpg/1024px-Jami_Masjid_Champaner_01.jpg',
+                teaser: 'ઇતિહાસ, શક્તિપીઠ અને ઇન્ડો-ઇસ્લામિક સ્થાપત્યનો અદ્ભુત સંગમ ધરાવતો પુરાતત્વીય ઉદ્યાન.',
+                history: 'પંચમહાલ જિલ્લામાં આવેલું ચાંપાનેર-પાવાગઢ પુરાતત્વીય ઉદ્યાન ગુજરાતના સમૃદ્ધ ઇતિહાસનું જીવંત ઉદાહરણ છે. ચાંપાનેરની સ્થાપના ચાવડા વંશના રાજા વનરાજ ચાવડાએ પોતાના મિત્ર અને મંત્રી ચાંપા વાણિયાની યાદમાં કરી હતી.\n\nત્યારબાદ 15મી સદીમાં સુલતાન મહમૂદ બેગડાએ ચાંપાનેર જીતીને તેને "મુહમ્મદાબાદ" નામ આપ્યું અને ગુજરાતની રાજધાની બનાવી. અહીં પાવાગઢના ડુંગર પર સુપ્રસિદ્ધ મહાકાળી માતાજીનું શક્તિપીઠ પણ આવેલું છે.',
+                highlights: [
+                    '2004 માં UNESCO વર્લ્ડ હેરિટેજ સાઇટ તરીકે જાહેર.',
+                    'અહીંની જામા મસ્જિદ હિન્દુ અને મુસ્લિમ સ્થાપત્ય કલાનું અનોખું મિશ્રણ છે.',
+                    'ડુંગર પર ચડવા માટે ઐતિહાસિક કિલ્લાના દરવાજા, તળાવો અને મહાકાળી મંદિર આવેલા છે.'
+                ],
+                keywords: 'champaner pavagadh panchmahal mahakali unesco fort masjid vanraj chavda'
+            },
+            {
+                id: 'somnath-temple',
+                name: 'સોમનાથ મંદિર',
+                englishName: 'Somnath Temple',
+                location: 'પ્રભાસ પાટણ, ગીર સોમનાથ',
+                year: 'પ્રાચીન (હાલનું મંદિર ઈ.સ. 1951)',
+                builder: 'પુનઃનિર્માણ: સરદાર વલ્લભભાઈ પટેલ',
+                style: 'ચાલુક્ય / નાગર શૈલી',
+                categories: ['temples'],
+                isUnesco: false,
+                image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Somanath_mandir_%28cropped%29.jpg/1024px-Somanath_mandir_%28cropped%29.jpg',
+                teaser: 'ભગવાન શિવના 12 જ્યોતિર્લિંગોમાંનું પ્રથમ જ્યોતિર્લિંગ અને અતૂટ શ્રદ્ધા તેમજ સ્વાભિમાનનું પ્રતીક.',
+                history: 'અરબી સમુદ્રના કિનારે પ્રભાસ પાટણમાં આવેલું સોમનાથ મંદિર 12 જ્યોતિર્લિંગોમાં સૌથી પ્રથમ છે. માન્યતા મુજબ ચંદ્રદેવ (સોમ) એ શાપમાંથી મુક્તિ મેળવવા અહીં શિવજીની આરાધના કરી હતી.\n\nઇતિહાસમાં અનેક વખત વિદેશી આક્રમણકારીઓ (ખાસ કરીને મહમૂદ ગઝનવી) દ્વારા આ મંદિરનો નાશ કરવામાં આવ્યો, પરંતુ દરેક વખતે તેનું ભવ્ય પુનઃનિર્માણ થયું. આઝાદી પછી ભારતના પ્રથમ નાયબ વડાપ્રધાન સરદાર વલ્લભભાઈ પટેલના સંકલ્પથી હાલના ભવ્ય મંદિરનું નિર્માણ ઈ.સ. 1951 માં પૂર્ણ થયું હતું.',
+                highlights: [
+                    'મંદિરની દક્ષિણે આવેલા "બાણસ્તંભ" પર લખ્યું છે કે અહીંથી દક્ષિણ ધ્રુવ સુધી સીધી રેખામાં જમીનનો કોઈ ટુકડો નથી.',
+                    '150 ફૂટ ઊંચું શિખર અને 10 ટન વજનનો કળશ.',
+                    'સમુદ્રની લહેરો અને સાંજનો લાઇટ એન્ડ સાઉન્ડ શો આકર્ષણનું કેન્દ્ર છે.'
+                ],
+                keywords: 'somnath temple jyotirlinga gir somnath prabhas patan shiva sardar patel'
+            },
+            {
+                id: 'uparkot-fort',
+                name: 'ઉપરકોટનો કિલ્લો',
+                englishName: 'Uparkot Fort',
+                location: 'જૂનાગઢ (Junagadh)',
+                year: 'ઈ.સ. પૂર્વે 319 (મૌર્યકાળ)',
+                builder: 'ચંદ્રગુપ્ત મૌર્ય (પુનઃનિર્માણ: ચુડાસમા વંશ)',
+                style: 'પ્રાચીન લશ્કરી કિલ્લા સ્થાપત્ય',
+                categories: ['forts', 'stepwells'],
+                isUnesco: false,
+                image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Uparkot_Fort_Junagadh.jpg/1024px-Uparkot_Fort_Junagadh.jpg',
+                teaser: '2300 વર્ષ જૂનો અજેય કિલ્લો, જે પોતાની પ્રાચીન વાવ (અડી-કડી, નવઘણ કૂવો) અને બૌદ્ધ ગુફાઓ માટે જાણીતો છે.',
+                history: 'જૂનાગઢના ગિરનાર પર્વતની તળેટીમાં આવેલો ઉપરકોટનો કિલ્લો ઈ.સ. પૂર્વે 319 માં ચંદ્રગુપ્ત મૌર્યના સમયમાં બંધાયો હોવાનું મનાય છે. ત્યારબાદ તેનો વિસ્તાર ચુડાસમા વંશના રાજાઓ દ્વારા કરવામાં આવ્યો હતો.\n\nઆ કિલ્લા પર 16 વખત આક્રમણ થયા હતા અને તેમાં એક સમયે 12 વર્ષ સુધી ઘેરો ઘાલવામાં આવ્યો હોવા છતાં તેની મજબૂત દીવાલો (20 મીટર ઊંચી) અડીખમ રહી હતી. અહીં "અડી-કડી વાવ અને નવઘણ કૂવો" માટે જાણીતી કહેવત છે: "અડી-કડી વાવ ને નવઘણ કૂવો, જેણે ન જોયો તે જીવતો મૂવો."',
+                highlights: [
+                    'નીલમ અને માણેક નામની બે ઐતિહાસિક તોપો.',
+                    '2000 વર્ષ જૂની બૌદ્ધ ગુફાઓ અને જામા મસ્જિદ.',
+                    'એક જ પથ્થરને કાપીને બનાવેલા નવઘણ કૂવો અને અડી-કડી વાવ.'
+                ],
+                keywords: 'uparkot fort junagadh adi kadi vav navghan kuvo girnar maurya'
+            },
+            {
+                id: 'laxmi-vilas-palace',
+                name: 'લક્ષ્મી વિલાસ પેલેસ',
+                englishName: 'Laxmi Vilas Palace',
+                location: 'વડોદરા (Vadodara)',
+                year: 'ઈ.સ. 1890',
+                builder: 'મહારાજા સયાજીરાવ ગાયકવાડ ત્રીજા',
+                style: 'ઇન્ડો-સાર્સેનિક સ્થાપત્ય શૈલી',
+                categories: ['forts'],
+                isUnesco: false,
+                image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Lakshmi_Vilas_Palace_Vadodara.jpg/1024px-Lakshmi_Vilas_Palace_Vadodara.jpg',
+                teaser: 'લંડનના બકિંગહામ પેલેસ કરતા 4 ગણો મોટો, વિશ્વનો સૌથી વિશાળ ખાનગી નિવાસસ્થાન ધરાવતો રાજમહેલ.',
+                history: 'વડોદરાના દૂરંદેશી શાસક મહારાજા સયાજીરાવ ગાયકવાડ ત્રીજાએ ઈ.સ. 1890 માં આ ભવ્ય મહેલનું નિર્માણ કરાવ્યું હતું. તેના મુખ્ય સ્થપતિ (Architect) મેજર ચાર્લ્સ મેન્ટ હતા.\n\n500 એકરમાં ફેલાયેલો આ મહેલ લંડનના બકિંગહામ પેલેસ કરતા ચાર ગણો મોટો છે. તેના નિર્માણમાં એ સમયે આશરે 60 લાખ રૂપિયાનો ખર્ચ થયો હતો અને તેમાં એલિવેટર (લિફ્ટ) જેવી આધુનિક સુવિધાઓ પણ તે સમયે રાખવામાં આવી હતી.',
+                highlights: [
+                    'અંદરનો "દરબાર હોલ" બેલ્જિયમના રંગીન કાચ અને મોઝેક ફ્લોરિંગ માટે પ્રખ્યાત છે.',
+                    'મહેલના પરિસરમાં મહારાજા ફતેહસિંહ મ્યુઝિયમ અને ગોલ્ફ કોર્સ આવેલા છે.',
+                    'આજે પણ ગાયકવાડ રાજપરિવાર આ મહેલના એક ભાગમાં નિવાસ કરે છે.'
+                ],
+                keywords: 'laxmi vilas palace vadodara baroda gaekwad sayajirao mahal fort'
+            },
+            {
+                id: 'adalaj-stepwell',
+                name: 'અડાલજની વાવ',
+                englishName: 'Adalaj Stepwell',
+                location: 'અડાલજ, ગાંધીનગર (Gandhinagar)',
+                year: 'ઈ.સ. 1498',
+                builder: 'રાણી રૂડાબાઈ (વાઘેલા વંશ)',
+                style: 'સોલંકી અને ઇન્ડો-ઇસ્લામિક શૈલી',
+                categories: ['stepwells'],
+                isUnesco: false,
+                image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Adalaj_ni_Vav_1.jpg/1024px-Adalaj_ni_Vav_1.jpg',
+                teaser: 'રાણી રૂડાબાઈના બલિદાન અને પ્રેમની ગાથા કહેતી પાંચ માળની સુંદર કોતરણીવાળી ઐતિહાસિક વાવ.',
+                history: 'અમદાવાદ અને ગાંધીનગરની વચ્ચે અડાલજ ગામમાં આવેલી આ વાવ ગુજરાતની સૌથી પ્રસિદ્ધ વાવમાંની એક છે. ઈ.સ. 1498 માં વાઘેલા વંશના રાજા વીરસિંહના પત્ની રાણી રૂડાબાઈએ આ વાવનું બાંધકામ શરૂ કરાવ્યું હતું.\n\nવાવનું કામ ચાલુ હતું ત્યારે રાજા વીરસિંહ યુદ્ધમાં વીરગતિ પામ્યા. ત્યારબાદ મહમૂદ બેગડાએ રાણી સમક્ષ લગ્નનો પ્રસ્તાવ મૂક્યો, જેનો રાણીએ એ શરતે સ્વીકાર કર્યો કે પહેલા વાવનું કામ પૂરું થાય. વાવ પૂરી થતા જ રાણીએ પોતાના પતિના સ્મરણમાં વાવમાં જળસમાધિ લીધી હતી.',
+                highlights: [
+                    'આ વાવ 5 માળ ઊંડી છે અને બહાર કરતા અંદરનું તાપમાન આશરે 6°C જેટલું ઠંડું રહે છે.',
+                    'તેની કોતરણીમાં હિન્દુ દેવી-દેવતાઓની સાથે ઇસ્લામિક ભૌમિતિક આકૃતિઓ અને ફૂલોની ડિઝાઇન છે.',
+                    'સૂર્યપ્રકાશ સીધો અંદર પહોંચે તે માટે અષ્ટકોણીય ખુલ્લી રચના કરવામાં આવી છે.'
+                ],
+                keywords: 'adalaj stepwell vav gandhinagar ahmedabad rudabai vaghela mahmud begada'
+            },
+            {
+                id: 'dwarka-temple',
+                name: 'દ્વારકાધીશ મંદિર (જગત મંદિર)',
+                englishName: 'Dwarkadhish Temple',
+                location: 'દ્વારકા, દેવભૂમિ દ્વારકા',
+                year: 'આશરે 2000–2500 વર્ષ પ્રાચીન (હાલનું મંદિર 16મી સદી)',
+                builder: 'વજ્રનાભ (ભગવાન શ્રીકૃષ્ણના પ્રપૌત્ર)',
+                style: 'ચાલુક્ય સ્થાપત્ય શૈલી',
+                categories: ['temples', 'ancient'],
+                isUnesco: false,
+                image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Dwarkadhish_Temple_Dwarka.jpg/1024px-Dwarkadhish_Temple_Dwarka.jpg',
+                teaser: 'ભગવાન શ્રીકૃષ્ણની કર્મભૂમિ અને ભારતના ચાર ધામ તેમજ સપ્તપુરીમાં સ્થાન ધરાવતું ભવ્ય જગત મંદિર.',
+                history: 'ગોમતી નદી અને અરબી સમુદ્રના સંગમ સ્થળે આવેલું દ્વારકાધીશ મંદિર "જગત મંદિર" તરીકે ઓળખાય છે. પૌરાણિક માન્યતા મુજબ મૂળ મંદિરનું નિર્માણ ભગવાન શ્રીકૃષ્ણના પ્રપૌત્ર વજ્રનાભે કરાવ્યું હતું.\n\nચૂનાના પથ્થરથી બનેલું આ પાંચ માળનું ભવ્ય મંદિર 72 સ્તંભો પર ઊભું છે. તેના પર ફરકતી 52 ગજની ધજા ભક્તોની અતૂટ શ્રદ્ધાનું પ્રતીક છે, જેને દિવસમાં પાંચ વખત બદલવામાં આવે છે.',
+                highlights: [
+                    'મંદિરના બે મુખ્ય દ્વાર: "સ્વર્ગ દ્વાર" (પ્રવેશ) અને "મોક્ષ દ્વાર" (બહાર નીકળવા માટે).',
+                    'આશરે 78.3 મીટર ઊંચું શિખર અને 52 ગજની પવિત્ર ધજા.',
+                    'હિન્દુ ધર્મના ચાર મુખ્ય ધામોમાંનું એક પવિત્ર ધામ.'
+                ],
+                keywords: 'dwarka dwarkadhish temple krishna jagat mandir devbhumi dwarka gomti'
+            }
+        ];
+
+        // State
+        let activeCategory = 'all';
+        let searchQuery = '';
+        let currentModalSiteId = null;
+
+        // In-memory cache for AI-generated realistic photographs
+        const aiImageCache = new Map();
+        const aiImageInFlight = new Set();
+
+        // Build photorealistic architectural prompt for Gemini Image Generation
+        function buildHeritagePhotoPrompt(site) {
+            return `Ultra-realistic, high-resolution travel and architectural photograph of ${site.englishName} (${site.name}) in ${site.location}, Gujarat, India. Authentic ${site.style} architecture from ${site.year}. Warm golden hour sunlight, intricate stone carvings, clear sky, crisp natural colors, cinematic composition, no text overlays, no watermarks, National Geographic photography style.`;
+        }
+
+        // Generate realistic AI image using Gemini API (with exponential backoff)
+        async function generateHeritagePhoto(site, forceRegenerate = false) {
+            if (!site || !site.id) return null;
+            if (!forceRegenerate && aiImageCache.has(site.id)) {
+                return aiImageCache.get(site.id);
+            }
+            if (!forceRegenerate && aiImageInFlight.has(site.id)) {
+                return null;
+            }
+
+            aiImageInFlight.add(site.id);
+            const apiKey = ""; // Canvas runtime injects key automatically
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-image:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{
+                    parts: [{ text: buildHeritagePhotoPrompt(site) }]
+                }],
+                generationConfig: {
+                    responseModalities: ['TEXT', 'IMAGE']
+                }
+            };
+
+            const maxRetries = 3;
+            let delay = 1000;
+
+            try {
+                for (let attempt = 0; attempt < maxRetries; attempt++) {
+                    try {
+                        const response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+                        if (response.status === 429 || response.status >= 500) {
+                            if (attempt < maxRetries - 1) {
+                                await new Promise(r => setTimeout(r, delay));
+                                delay *= 2;
+                                continue;
+                            }
+                        }
+                        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+                        const result = await response.json();
+                        const base64Data = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData?.data;
+                        if (base64Data) {
+                            const dataUrl = `data:image/png;base64,${base64Data}`;
+                            aiImageCache.set(site.id, dataUrl);
+                            site.image = dataUrl;
+                            updateCardImageDom(site.id, dataUrl);
+                            return dataUrl;
+                        }
+                        break;
+                    } catch (err) {
+                        if (attempt < maxRetries - 1) {
+                            await new Promise(r => setTimeout(r, delay));
+                            delay *= 2;
+                        } else {
+                            throw err;
+                        }
+                    }
+                }
+            } catch (error) {
+                console.warn(`AI image generation fallback for ${site.id}:`, error);
+                updateCardImageDom(site.id, getFallbackSvg(site.name), true);
+            } finally {
+                aiImageInFlight.delete(site.id);
+            }
+            return null;
+        }
+
+        // Smoothly update image element and hide shimmer once generated
+        function updateCardImageDom(siteId, srcUrl, isFallback = false) {
+            const imgEl = document.querySelector(`img[data-img-id="${siteId}"]`);
+            const loaderEl = document.querySelector(`[data-loader-id="${siteId}"]`);
+            if (imgEl) {
+                imgEl.src = srcUrl;
+                imgEl.classList.remove('opacity-0');
+                imgEl.classList.add('opacity-100');
+            }
+            if (loaderEl) {
+                loaderEl.classList.add('hidden');
+            }
+            if (currentModalSiteId === siteId) {
+                const modalImg = document.getElementById('modalImg');
+                const modalLoader = document.getElementById('modalPhotoLoader');
+                if (modalImg) modalImg.src = srcUrl;
+                if (modalLoader) modalLoader.classList.add('hidden');
+            }
+        }
+
+        // Trigger background AI image generation for visible cards in small batches
+        async function triggerBatchPhotoGeneration(sitesList) {
+            const queue = sitesList.filter(s => !aiImageCache.has(s.id) && !aiImageInFlight.has(s.id));
+            const batchSize = 3;
+            for (let i = 0; i < queue.length; i += batchSize) {
+                const batch = queue.slice(i, i + batchSize);
+                await Promise.allSettled(batch.map(site => generateHeritagePhoto(site)));
+            }
+        }
+
+        // DOM Elements
+        const gridEl = document.getElementById('heritageGrid');
+        const categoryFiltersEl = document.getElementById('categoryFilters');
+        const searchInputEl = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        const resultsCountEl = document.getElementById('resultsCount');
+        const resultsHeadingEl = document.getElementById('resultsHeading');
+        const emptyStateEl = document.getElementById('emptyState');
+        const totalCountEl = document.getElementById('totalCount');
+
+        // Modal Elements
+        const detailModal = document.getElementById('detailModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const regeneratePhotoBtn = document.getElementById('regeneratePhotoBtn');
+        const loadingModal = document.getElementById('loadingModal');
+        const loadingSubtitle = document.getElementById('loadingSubtitle');
+        const emptySearchTerm = document.getElementById('emptySearchTerm');
+        const aiSearchBtn = document.getElementById('aiSearchBtn');
+        let isSearching = false;
+
+        // Initialize App
+        function init() {
+            totalCountEl.textContent = heritageSites.length;
+            renderCategories();
+            renderCards();
+            attachEventListeners();
+            lucide.createIcons();
+        }
+
+        // Render Category Filter Pills
+        function renderCategories() {
+            categoryFiltersEl.innerHTML = categories.map(cat => {
+                const isActive = activeCategory === cat.id;
+                const activeClasses = isActive
+                    ? 'bg-heritage-saffron text-white shadow-md border-heritage-saffron'
+                    : 'bg-heritage-cream text-heritage-charcoal hover:bg-amber-100 border-heritage-gold/25';
+                return `
+                    <button
+                        onclick="selectCategory('${cat.id}')"
+                        class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border transition-all duration-200 ${activeClasses}"
+                    >
+                        <i data-lucide="${cat.icon}" class="w-4 h-4"></i>
+                        <span>${cat.label}</span>
+                    </button>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        // Filter & Render Cards
+        function renderCards() {
+            const query = searchQuery.trim().toLowerCase();
+
+            const filtered = heritageSites.filter(site => {
+                const matchesCategory = activeCategory === 'all' || site.categories.includes(activeCategory);
+                const matchesSearch = !query ||
+                    site.name.toLowerCase().includes(query) ||
+                    site.englishName.toLowerCase().includes(query) ||
+                    site.location.toLowerCase().includes(query) ||
+                    site.builder.toLowerCase().includes(query) ||
+                    site.year.toLowerCase().includes(query) ||
+                    site.keywords.toLowerCase().includes(query);
+                return matchesCategory && matchesSearch;
+            });
+
+            // Update Heading & Count
+            const catObj = categories.find(c => c.id === activeCategory);
+            resultsHeadingEl.innerHTML = `
+                <i data-lucide="book-open" class="w-5 h-5 text-heritage-saffron"></i>
+                <span>${activeCategory === 'all' ? 'તમામ ઐતિહાસિક વારસો' : catObj.label}</span>
+            `;
+            resultsCountEl.textContent = `${filtered.length} સ્થળો મળ્યા`;
+
+            if (filtered.length === 0) {
+                gridEl.innerHTML = '';
+                emptySearchTerm.textContent = `"${searchQuery.trim()}"`;
+                emptyStateEl.classList.remove('hidden');
+            } else {
+                emptyStateEl.classList.add('hidden');
+                gridEl.innerHTML = filtered.map(site => {
+                    const cachedUrl = wikiImageCache.get(site.id);
+                    const hasCached = Boolean(cachedUrl);
+                    const displaySrc = hasCached ? cachedUrl : getFallbackSvg(site.name);
+                    return `
+                    <article
+                        data-id="${site.id}"
+                        class="heritage-card group bg-white rounded-2xl overflow-hidden border ${site.isAiGenerated ? 'border-heritage-saffron ring-2 ring-heritage-gold/40' : 'border-heritage-gold/25'} shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col hover:-translate-y-1"
+                    >
+                        <div class="relative h-56 w-full bg-heritage-cream overflow-hidden">
+                            <!-- Shimmer Skeleton while real photo loads -->
+                            <div data-loader-id="${site.id}" class="${hasCached ? 'hidden' : ''} absolute inset-0 photo-shimmer flex flex-col items-center justify-center z-10">
+                                <i data-lucide="image" class="w-5 h-5 text-heritage-saffron animate-pulse mb-1"></i>
+                                <span class="text-[11px] font-semibold text-heritage-terracotta/90 bg-white/75 px-2.5 py-0.5 rounded-full">અસલી ફોટો લોડ થઈ રહ્યો છે...</span>
+                            </div>
+                            <img
+                                data-img-id="${site.id}"
+                                src="${displaySrc}"
+                                alt="${site.name} - ${site.englishName}"
+                                loading="lazy"
+                                class="w-full h-full object-cover ${hasCached ? 'opacity-100' : 'opacity-0'} transition-opacity duration-500 group-hover:scale-105"
+                                onerror="this.onerror=null; this.src=getFallbackSvg('${site.name.replace(/'/g, '')}'); this.classList.remove('opacity-0');"
+                            />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-10 pointer-events-none"></div>
+                            <div class="absolute top-3 left-3 flex gap-1.5 flex-wrap z-20">
+                                ${site.isUnesco ? `
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-heritage-gold text-heritage-charcoal text-[11px] font-bold shadow-md">
+                                        <i data-lucide="award" class="w-3.5 h-3.5"></i> UNESCO
+                                    </span>
+                                ` : ''}
+                                ${site.isAiGenerated ? `
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-heritage-saffron text-white text-[11px] font-bold shadow-md">
+                                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> નવું AI સર્ચ
+                                    </span>
+                                ` : ''}
+                            </div>
+                            <!-- Name & Location Overlay on Photo -->
+                            <div class="absolute bottom-2.5 left-3 right-3 text-white z-20">
+                                <div class="inline-flex items-center gap-1 bg-black/50 backdrop-blur-sm px-2 py-0.5 rounded-md text-[10px] font-medium mb-1">
+                                    <i data-lucide="map-pin" class="w-3 h-3 text-heritage-gold"></i>
+                                    ${(site.location || 'ગુજરાત').split('(')[0].trim()}
+                                </div>
+                                <h4 class="text-sm sm:text-base font-bold leading-snug drop-shadow truncate">
+                                    ${site.name} <span class="text-amber-200 font-medium text-xs">• ${site.englishName}</span>
+                                </h4>
+                            </div>
+                        </div>
+
+                        <div class="p-5 flex flex-col flex-grow">
+                            <h3 class="text-xl font-bold text-heritage-charcoal group-hover:text-heritage-saffron transition-colors">
+                                ${site.name}
+                            </h3>
+                            <p class="text-xs text-heritage-muted font-medium mt-0.5 mb-3">${site.englishName} • ${site.year}</p>
+                            <p class="text-sm text-heritage-charcoal/80 leading-relaxed line-clamp-3 mb-4 flex-grow">
+                                ${site.teaser}
+                            </p>
+                            <div class="pt-3 border-t border-heritage-gold/20 flex items-center justify-between text-sm">
+                                <span class="text-xs text-heritage-muted truncate pr-2 flex items-center gap-1">
+                                    <i data-lucide="crown" class="w-3.5 h-3.5 text-heritage-gold shrink-0"></i>
+                                    <span class="truncate">${(site.builder || '').split('(')[0].trim()}</span>
+                                </span>
+                                <button
+                                    type="button"
+                                    data-id="${site.id}"
+                                    class="learn-more-btn text-heritage-saffron font-bold inline-flex items-center gap-1 shrink-0 group-hover:translate-x-1 transition-transform"
+                                >
+                                    વધુ જાણો
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+                }).join('');
+
+                // Kick off real Wikipedia photo fetch for visible cards
+                triggerBatchPhotoFetch(filtered);
+            }
+            lucide.createIcons();
+        }
+
+        // Event Listeners
+        function attachEventListeners() {
+            // Event delegation for reliable card & "વધુ જાણો" clicks
+            gridEl.addEventListener('click', (e) => {
+                const trigger = e.target.closest('[data-id]');
+                if (trigger) {
+                    const siteId = trigger.getAttribute('data-id');
+                    if (siteId) openModal(siteId);
+                }
+            });
+
+            searchInputEl.addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                clearSearchBtn.classList.toggle('hidden', !searchQuery);
+                renderCards();
+            });
+
+            searchInputEl.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && searchInputEl.value.trim()) {
+                    e.preventDefault();
+                    handleAiSearch();
+                }
+            });
+
+            clearSearchBtn.addEventListener('click', () => {
+                searchQuery = '';
+                searchInputEl.value = '';
+                clearSearchBtn.classList.add('hidden');
+                searchInputEl.focus();
+                renderCards();
+            });
+
+            closeModalBtn.addEventListener('click', closeModal);
+            if (regeneratePhotoBtn) {
+                regeneratePhotoBtn.addEventListener('click', async () => {
+                    if (!currentModalSiteId) return;
+                    const site = heritageSites.find(s => s.id === currentModalSiteId);
+                    if (!site) return;
+                    const modalLoader = document.getElementById('modalPhotoLoader');
+                    modalLoader.classList.remove('hidden');
+                    regeneratePhotoBtn.disabled = true;
+                    regeneratePhotoBtn.classList.add('opacity-70');
+                    await fetchRealHeritagePhoto(site, true);
+                    modalLoader.classList.add('hidden');
+                    regeneratePhotoBtn.disabled = false;
+                    regeneratePhotoBtn.classList.remove('opacity-70');
+                });
+            }
+            detailModal.addEventListener('click', (e) => {
+                if (e.target === detailModal) closeModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !detailModal.classList.contains('hidden')) {
+                    closeModal();
+                }
+            });
+        }
+
+        // Actions
+        window.resetFilters = function() {
+            activeCategory = 'all';
+            searchQuery = '';
+            searchInputEl.value = '';
+            clearSearchBtn.classList.add('hidden');
+            renderCategories();
+            renderCards();
+        };
+
+        window.selectCategory = function(catId) {
+            activeCategory = catId;
+            renderCategories();
+            renderCards();
+        };
+
+        window.quickSearch = function(term) {
+            searchQuery = term;
+            searchInputEl.value = term;
+            clearSearchBtn.classList.remove('hidden');
+            activeCategory = 'all';
+            renderCategories();
+            renderCards();
+            searchInputEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        };
+
+        window.quickAiSearch = function(term) {
+            searchQuery = term;
+            searchInputEl.value = term;
+            clearSearchBtn.classList.remove('hidden');
+            handleAiSearch();
+        };
+
+        // Call Gemini API for Live Heritage Search
+        window.handleAiSearch = async function() {
+            const query = searchInputEl.value.trim();
+            if (!query || isSearching) {
+                if (!query) searchInputEl.focus();
+                return;
+            }
+
+            isSearching = true;
+            aiSearchBtn.disabled = true;
+            aiSearchBtn.classList.add('opacity-70', 'cursor-not-allowed');
+
+            // Show Loading Modal
+            loadingSubtitle.textContent = `"${query}" વિશે Gemini AI દ્વારા માહિતી શોધાઈ રહી છે...`;
+            loadingModal.classList.remove('hidden');
+
+            try {
+                const apiKey = ""; // Canvas runtime provides the key automatically
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+                const systemPrompt = `તમે ગુજરાતના ઇતિહાસ અને વારસાના નિષ્ણાત છો. વપરાશકર્તા ગુજરાતના કોઈપણ ઐતિહાસિક સ્થળ, વાવ, મંદિર, કિલ્લા, મહેલ, રાજા અથવા વારસાના વિષય વિશે પૂછે ત્યારે તેની સચોટ અને વિગતવાર માહિતી શુદ્ધ ગુજરાતી ભાષામાં JSON સ્વરૂપમાં આપો.`;
+
+                const payload = {
+                    contents: [{
+                        parts: [{
+                            text: `ગુજરાતના આ ઐતિહાસિક વિષય/સ્થળ વિશે વિગતવાર માહિતી આપો: "${query}"`
+                        }]
+                    }],
+                    systemInstruction: {
+                        parts: [{ text: systemPrompt }]
+                    },
+                    generationConfig: {
+                        responseMimeType: "application/json",
+                        responseSchema: {
+                            type: "OBJECT",
+                            properties: {
+                                name: { type: "STRING", description: "સ્થળ કે વિષયનું ગુજરાતીમાં નામ" },
+                                englishName: { type: "STRING", description: "English name" },
+                                location: { type: "STRING", description: "સ્થળ અને જિલ્લો (ગુજરાતીમાં)" },
+                                year: { type: "STRING", description: "બાંધકામ વર્ષ અથવા સમયગાળો (ગુજરાતીમાં)" },
+                                builder: { type: "STRING", description: "બંધાવનાર રાજા અથવા રાજવંશ (ગુજરાતીમાં)" },
+                                style: { type: "STRING", description: "સ્થાપત્ય શૈલી અથવા પ્રકાર (ગુજરાતીમાં)" },
+                                isUnesco: { type: "BOOLEAN", description: "શું તે UNESCO વર્લ્ડ હેરિટેજ સાઇટ છે?" },
+                                teaser: { type: "STRING", description: "1-2 લીટીનો ટૂંકો પરિચય" },
+                                history: { type: "STRING", description: "2 થી 3 ફકરામાં વિગતવાર ઇતિહાસ અને મહત્વ" },
+                                highlights: {
+                                    type: "ARRAY",
+                                    items: { type: "STRING" },
+                                    description: "3 થી 4 ખાસ વિશેષતાઓ"
+                                }
+                            },
+                            required: ["name", "englishName", "location", "year", "builder", "style", "teaser", "history", "highlights"]
+                        }
+                    }
+                };
+
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API Error: ${response.status}`);
+                }
+
+                const result = await response.json();
+                let rawText = result.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                if (!rawText) {
+                    throw new Error('No content returned from Gemini API');
+                }
+
+                // Safely strip markdown code fences if present
+                rawText = rawText.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
+                const data = JSON.parse(rawText);
+
+                const newId = 'ai-' + Date.now();
+                const newSite = {
+                    id: newId,
+                    name: data.name || query,
+                    englishName: data.englishName || query,
+                    location: data.location || 'ગુજરાત',
+                    year: data.year || 'પ્રાચીન સમયગાળો',
+                    builder: data.builder || 'જાણીતું નથી',
+                    style: data.style || 'ગુજરાતી ઐતિહાસિક સ્થાપત્ય',
+                    categories: data.isUnesco ? ['unesco'] : ['ancient'],
+                    isUnesco: Boolean(data.isUnesco),
+                    isAiGenerated: true,
+                    image: getFallbackSvg(data.name || query),
+                    teaser: data.teaser || '',
+                    history: data.history || '',
+                    highlights: Array.isArray(data.highlights) ? data.highlights : [],
+                    keywords: `${query} ${data.name || ''} ${data.englishName || ''}`.toLowerCase()
+                };
+
+                // Add to top of list, reset search filter so it's visible & highlighted, then open modal
+                heritageSites.unshift(newSite);
+                totalCountEl.textContent = heritageSites.length;
+                activeCategory = 'all';
+                searchQuery = '';
+                searchInputEl.value = '';
+                clearSearchBtn.classList.add('hidden');
+                renderCategories();
+                renderCards();
+                openModal(newId);
+                // Fetch real Wikipedia photo for the newly searched site
+                fetchRealHeritagePhoto(newSite, true);
+
+            } catch (error) {
+                console.error('Gemini API search error:', error);
+                const errorSite = {
+                    id: 'err-' + Date.now(),
+                    name: query,
+                    englishName: 'Search Error',
+                    location: 'ગુજરાત',
+                    year: 'માહિતી ઉપલબ્ધ નથી',
+                    builder: 'ફરી પ્રયાસ કરો',
+                    style: 'AI લાઇવ સર્ચ',
+                    categories: ['ancient'],
+                    isUnesco: false,
+                    image: getFallbackSvg('માહિતી મેળવવામાં મુશ્કેલી'),
+                    history: 'માફ કરશો, હાલમાં Gemini AI સર્વર પરથી માહિતી મેળવવામાં ટેકનિકલ મુશ્કેલી આવી છે. કૃપા કરીને થોડી વાર પછી ફરી પ્રયાસ કરો અથવા બીજા શબ્દોથી શોધો.',
+                    highlights: [
+                        'તમારું ઇન્ટરનેટ કનેક્શન તપાસો.',
+                        'સ્થળનું સાચું નામ લખીને ફરીથી "શોધો" બટન પર ક્લિક કરો.'
+                    ]
+                };
+                openModalData(errorSite);
+            } finally {
+                isSearching = false;
+                aiSearchBtn.disabled = false;
+                aiSearchBtn.classList.remove('opacity-70', 'cursor-not-allowed');
+                loadingModal.classList.add('hidden');
+            }
+        };
+
+        // Helper to open modal with any site object
+        function openModalData(site) {
+            currentModalSiteId = site.id || null;
+            const modalImg = document.getElementById('modalImg');
+            const modalLoader = document.getElementById('modalPhotoLoader');
+            const cachedUrl = wikiImageCache.get(site.id);
+            modalImg.alt = site.name;
+            modalImg.src = cachedUrl || site.image || getFallbackSvg(site.name);
+
+            if (wikiImageInFlight.has(site.id)) {
+                modalLoader.classList.remove('hidden');
+            } else {
+                modalLoader.classList.add('hidden');
+            }
+
+            if (regeneratePhotoBtn) {
+                const isErrorCard = String(site.id || '').startsWith('err-');
+                regeneratePhotoBtn.classList.toggle('hidden', isErrorCard);
+            }
+
+            document.getElementById('modalTitle').textContent = site.name;
+            document.getElementById('modalSubtitle').textContent = site.englishName || '';
+            document.getElementById('modalYear').textContent = site.year || '-';
+            document.getElementById('modalBuilder').textContent = site.builder || '-';
+            document.getElementById('modalLocation').textContent = site.location || '-';
+            document.getElementById('modalStyle').textContent = site.style || '-';
+            document.getElementById('modalHistory').textContent = site.history || '';
+
+            const primaryCat = categories.find(c => (site.categories || []).includes(c.id) && c.id !== 'unesco') || categories[0];
+            document.getElementById('modalCategoryBadge').textContent = site.isAiGenerated ? 'AI લાઇવ સર્ચ' : primaryCat.label;
+
+            const unescoBadge = document.getElementById('modalUnescoBadge');
+            unescoBadge.classList.toggle('hidden', !site.isUnesco);
+
+            const highlightsWrapper = document.getElementById('modalHighlightsWrapper');
+            const highlightsList = Array.isArray(site.highlights) ? site.highlights : [];
+            if (highlightsList.length > 0) {
+                highlightsWrapper.classList.remove('hidden');
+                document.getElementById('modalHighlights').innerHTML = highlightsList
+                    .map(h => `<li>${h}</li>`).join('');
+            } else {
+                highlightsWrapper.classList.add('hidden');
+            }
+
+            detailModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        // Open Detail Modal by ID
+        window.openModal = function(siteId) {
+            const site = heritageSites.find(s => s.id === siteId);
+            if (!site) return;
+            openModalData(site);
+        };
+
+        window.closeModal = function() {
+            currentModalSiteId = null;
+            detailModal.classList.add('hidden');
+            document.body.style.overflow = '';
+        };
+
+        // Start
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
